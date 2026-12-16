@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/docs/formats/">
+    <File Path="docs/formats/xgs.md" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path="LICENSE.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/XACTranslate.Cli/XACTranslate.Cli.csproj" />
+    <Project Path="src/XACTranslate.Core/XACTranslate.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+  </Folder>
+  <Folder Name="/docs/">
+  </Folder>
+</Solution>

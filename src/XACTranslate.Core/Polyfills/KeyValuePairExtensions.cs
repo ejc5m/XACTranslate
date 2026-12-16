@@ -1,0 +1,15 @@
+﻿#if !NETCOREAPP2_0_OR_GREATER && !NET5_0_OR_GREATER && !NETSTANDARD2_1_OR_GREATER
+namespace System.Collections.Generic;
+
+internal static class KeyValuePairExtensions
+{
+    public static void Deconstruct<TKey, TValue>(
+        this KeyValuePair<TKey, TValue> kvp,
+        out TKey key,
+        out TValue value)
+    {
+        key = kvp.Key;
+        value = kvp.Value;
+    }
+}   
+#endif
