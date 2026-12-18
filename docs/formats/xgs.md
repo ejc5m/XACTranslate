@@ -7,8 +7,6 @@
 # Data Types & Endianness
 All multi-byte integers (uint16, uint32) and float (32-bit IEEE 754) values are stored in the compiled platform's architecture. For example little endian on Windows and big endian on Xbox 360.
 
-This is the format to the best of my knowledge. It may have inaccuracies.
-
 # XGS file
 
 | Byte Count | Type | Name | Info |
@@ -56,7 +54,7 @@ This is the format to the best of my knowledge. It may have inaccuracies.
 | 1 | uint8 | Max Instances | The max number of active Sound instances assigned to the category that can play simultaneously |
 | 2 | uint16 | Fade In Time | Fade-in duration (in ms) for a new sound replacing an active one when `Max Instances` is reached.<br>Only applies during instance-limit replacement; Normal playback is unaffected |
 | 2 | uint16 | Fade Out Time | Fade-out duration (in ms) for an active sound being stopped and replaced by a new sound due to the categorie's `Max Instances` limit<br>Only applies during instance-limit replacement; Normal playback is unaffected |
-| 1 | uint8 | Instance Limit Settings | Bits 0-2: Crossfade Type (0 = Linear, 1 = Logarithmic, 2 = Equal Power)<br>Bits 3-5: Instance Limit Behavior (0 = Fail to Play, 1 = Queue, 2 = Replace Oldest, 3 = Replace Quietest, 4 = Replace Lowest Priority)<br>Bits 6-7: Unused (Always 0) |
+| 1 | uint8 | Instance Limit Settings | Bits 0-2: Crossfade Type (0 = Linear, 1 = Logarithmic, 2 = Equal Power)<br>Bits 3-5: Instance Limit Behavior (0 = Fail to Play, 1 = Queue, 2 = Replace Oldest, 3 = Replace Quietest, 4 = Replace Lowest Priority)<br>Bits 6-7: Unused (always 0) |
 | 2 | uint16 | Parent Category | The index of the category's parent in the `Category Table` (0xFFFF = top-level category) |
 | 1 | uint8 | Volume | The volume of the category |
 | 1 | uint8 | Flags | Bit 0: Background Music<br>Bit 1: Public<br>Bit 2-7: Unused (always 0) |
