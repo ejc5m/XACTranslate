@@ -14,41 +14,41 @@ This is the format to the best of my knowledge. It may have inaccuracies.
 | Byte Count | Type | Name | Info |
 | -------- | -------- | -------- | -------- |
 | 4 | char[4] | Signature | XGSF for little endian or FSGX for big endian. |
-| 2    | uint16     | Content Version     | XACT SDK content version. Identifies the XACT authoring tool / SDK version that compiled the file.     |
-| 2 | uint16     | Binary Schema Version     | Defines the binary schema of the file.     |
-| 2    | uint16     | CRC Checksum     | A CRC-16/IBM-SDLC checksum computed over all the bytes from 0x12 to EOF     |
-| 4    | uint32     | Build Time Lower 32 Bits     | The lower 32 bits of the build timestamp in Windows `FILETIME` format (100-nanosecond intervals since January 1st 1601 UTC).   |
-| 4    | uint32     | Build Time Upper 32 Bits | The upper 32 bits of the build timestamp.   |
-| 1    | uint8     | Flags     | Bit 0: Includes category names<br>Bit 1: Includes variable names<br>Bit 2: Big endian<br>Bits 3-7: Unused (always 0)
-| 2   | uint16     | Category Count     | The number of categories.   |
-| 2   | uint16     | Variable Count     | The number of variables.     |
-| 2   | uint16     | Category Hash Bucket Count     | The number of hash buckets in the Category Name Hash Table<br>max(16, Category Count) entries when `Flags & 0x01` is set otherwise 0.   |
-| 2   | uint16     | Variable Hash Bucket Count     |The number of hash buckets in the Variable Name Hash Table<br>max(16, Variable Count)  entries when `Flags & 0x02` is set otherwise 0.     |
-| 2    | uint16     | RPC Count     | Number of Runtime Parameter Controls (RPCs).     |
-| 2    | uint16     | DSP Preset Count     | Number of DSP presets.     |
-| 2    | uint16     | DSP Parameter Count     | Number of DSP parameters.     |
-| 4    | uint32     | Categories Offset     | Byte offset from start of file to the Category table.     |
-| 4   | uint32     | Variables Offset     | Byte offset from start of file to the Variable table.     |
-| 4    | uint32     | Category Hash Buckets Offset     | Byte offset to the Category Hash Buckets<br>0xFFFFFFFF if `Flags & 0x01` is not set.   |
-| 4    | uint32     | Category Hash Entries Offset     | Byte offset to the Category Hash Entries<br>0xFFFFFFFF if `Flags & 0x01` is not set.     |
-| 4    | uint32     | Variable Hash Buckets Offset     | Byte offset to the Variable Hash Buckets<br>0xFFFFFFFF if `Flags & 0x02` is not set.    |
-| 4    | uint32     | Variable Hash Entries Offset     | Byte offset to the Variable Hash Entries<br>0xFFFFFFFF if `Flags & 0x02` is not set.     |
-| 4    | uint32     | Category Names Offset     | Byte offset to the Category Name String Pool<br>0xFFFFFFFF if `Flags & 0x01` is not set.|
-| 4    | uint32     | Variable Names Offset     | Byte offset to the Variable Name String Pool<br>0xFFFFFFFF if `Flags & 0x02` is not set.|
-| 4    | uint32     | RPCs Offset    | Byte offset to the RPC table<br>0xFFFFFFFF if `RPC Count` is 0. |
-| 4    | uint32     |  DSP Presets Offset  | Byte offset to the `DSP Preset Table`<br>0xFFFFFFFF if `DSP Preset Count` is 0.|
-| 4    | uint32     |  DSP Parameters Offset  | Byte offset to the `DSP Parameter Table`<br>0xFFFFFFFF if `DSP Parameter Count` is 0. |
-| 10 * Category Count    | Category[Category Count]     |  Category Table  | Array of [Categories](#category) |
-| 13 * Variable Count    | Variable[Variable Count]     |  Variable Table  | Array of [Variables](#variable)  |
-| Dynamic | RPC[RPC Count] | RPC Table |  Array of variable-length [RPC](#rpc) entries<br>Omitted if `RPC Count` is 0 |
-| 5 * DSP Preset Count | DSPPreset[DSP Preset Count] | DSP Preset Table |  Array of [DSP Presets](#dsppreset)<br>Omitted if `DSP Preset Count` is 0  |
-| 15 * DSP Parameter Count | DSPParameter[DSP Parameter Count] | DSP Parameter Table | Array of [DSP Parameters](#dspparameter)<br>Omitted if `DSP Parameter Count` is 0  |
+| 2 | uint16 | Content Version | XACT SDK content version. Identifies the XACT authoring tool / SDK version that compiled the file. |
+| 2 | uint16 | Binary Schema Version | Defines the binary schema of the file. |
+| 2 | uint16 | CRC Checksum | A CRC-16/IBM-SDLC checksum computed over all the bytes from 0x12 to EOF |
+| 4 | uint32 | Build Time Lower 32 Bits | The lower 32 bits of the build timestamp in Windows `FILETIME` format (100-nanosecond intervals since January 1st 1601 UTC). |
+| 4 | uint32 | Build Time Upper 32 Bits | The upper 32 bits of the build timestamp. |
+| 1 | uint8 | Flags | Bit 0: Includes category names<br>Bit 1: Includes variable names<br>Bit 2: Big endian<br>Bits 3-7: Unused (always 0)
+| 2 | uint16 | Category Count | The number of categories. |
+| 2 | uint16 | Variable Count | The number of variables. |
+| 2 | uint16 | Category Hash Bucket Count | The number of hash buckets in the Category Name Hash Table<br>max(16, Category Count) entries when `Flags & 0x01` is set otherwise 0. |
+| 2 | uint16 | Variable Hash Bucket Count |The number of hash buckets in the Variable Name Hash Table<br>max(16, Variable Count) entries when `Flags & 0x02` is set otherwise 0. |
+| 2 | uint16 | RPC Count | Number of Runtime Parameter Controls (RPCs). |
+| 2 | uint16 | DSP Preset Count | Number of DSP presets. |
+| 2 | uint16 | DSP Parameter Count | Number of DSP parameters. |
+| 4 | uint32 | Categories Offset | Byte offset from start of file to the Category table. |
+| 4 | uint32 | Variables Offset | Byte offset from start of file to the Variable table. |
+| 4 | uint32 | Category Hash Buckets Offset | Byte offset to the Category Hash Buckets<br>0xFFFFFFFF if `Flags & 0x01` is not set. |
+| 4 | uint32 | Category Hash Entries Offset | Byte offset to the Category Hash Entries<br>0xFFFFFFFF if `Flags & 0x01` is not set. |
+| 4 | uint32 | Variable Hash Buckets Offset | Byte offset to the Variable Hash Buckets<br>0xFFFFFFFF if `Flags & 0x02` is not set. |
+| 4 | uint32 | Variable Hash Entries Offset | Byte offset to the Variable Hash Entries<br>0xFFFFFFFF if `Flags & 0x02` is not set. |
+| 4 | uint32 | Category Names Offset | Byte offset to the Category Name String Pool<br>0xFFFFFFFF if `Flags & 0x01` is not set.|
+| 4 | uint32 | Variable Names Offset | Byte offset to the Variable Name String Pool<br>0xFFFFFFFF if `Flags & 0x02` is not set.|
+| 4 | uint32 | RPCs Offset | Byte offset to the RPC table<br>0xFFFFFFFF if `RPC Count` is 0. |
+| 4 | uint32 | DSP Presets Offset | Byte offset to the `DSP Preset Table`<br>0xFFFFFFFF if `DSP Preset Count` is 0.|
+| 4 | uint32 | DSP Parameters Offset | Byte offset to the `DSP Parameter Table`<br>0xFFFFFFFF if `DSP Parameter Count` is 0. |
+| 10 * Category Count | Category[Category Count] | Category Table | Array of [Categories](#category) |
+| 13 * Variable Count | Variable[Variable Count] | Variable Table | Array of [Variables](#variable) |
+| Dynamic | RPC[RPC Count] | RPC Table | Array of variable-length [RPC](#rpc) entries<br>Omitted if `RPC Count` is 0 |
+| 5 * DSP Preset Count | DSPPreset[DSP Preset Count] | DSP Preset Table | Array of [DSP Presets](#dsppreset)<br>Omitted if `DSP Preset Count` is 0 |
+| 15 * DSP Parameter Count | DSPParameter[DSP Parameter Count] | DSP Parameter Table | Array of [DSP Parameters](#dspparameter)<br>Omitted if `DSP Parameter Count` is 0 |
 | 2 * Category Hash Bucket Count | uint16[Category Hash Bucket Count] | Category Hash Buckets | Array of starting indices into `Category Hash Entries` (0xFFFF = empty bucket)<br>Omitted if `Flags & 0x01` is not set 
 | 6 * Category Count | HashEntry[Category Count] | Category Hash Entries | Array of name lookup entries for each category<br>Omitted if `Flags & 0x01` is not set 
-| Dynamic | char[] | Category Name String Pool  | Contiguous null-terminated ASCII category names<br>Contains `Category Count` strings<br>Omitted if `Flags & 0x01` is not set 
+| Dynamic | char[] | Category Name String Pool | Contiguous null-terminated ASCII category names<br>Contains `Category Count` strings<br>Omitted if `Flags & 0x01` is not set 
 | 2 * Variable Hash Bucket Count | uint16[Variable Hash Bucket Count] | Variable Hash Buckets | Array of starting indices into `Variable Hash Entries` (0xFFFF = empty bucket)<br>Omitted if `Flags & 0x02` is not set 
 | 6 * Variable Count | HashEntry[Variable Count] | Variable Hash Entries | Array of name lookup entries for each variable<br>Omitted if `Flags & 0x02` is not set 
-| Dynamic | char[] | Variable Name String Pool  | Contiguous null-terminated ASCII variable names<br>Contains `Variable Count` strings<br>Omitted if `Flags & 0x02` is not set 
+| Dynamic | char[] | Variable Name String Pool | Contiguous null-terminated ASCII variable names<br>Contains `Variable Count` strings<br>Omitted if `Flags & 0x02` is not set 
 
 # Category
 | Byte Count | Type | Name | Info |
@@ -74,7 +74,7 @@ This is the format to the best of my knowledge. It may have inaccuracies.
 | -------- | -------- | -------- | -------- |
 | 2 | uint16 | Variable Index | The variable this RPC modifies |
 | 1 | uint8 | Point Count | Number of curve points in the RPC |
-| 2 | uint16 | Target Parameter |  Target parameter:<br>0 = Volume<br>1 = Pitch<br>2 = Reverb Send<br>3 = Filter Frequency<br>4 = Filter Q-Factor<br>5+ = DSP Parameter Index (`Parameter - 5` into `DSP Parameter Table`) |
+| 2 | uint16 | Target Parameter | Target parameter:<br>0 = Volume<br>1 = Pitch<br>2 = Reverb Send<br>3 = Filter Frequency<br>4 = Filter Q-Factor<br>5+ = DSP Parameter Index (`Parameter - 5` into `DSP Parameter Table`) |
 | 9 * Point Count | RPCPoint[Point Count] | Curve Points | Array of [RPCPoints](#rpcpoint) defining the curve |
 
 # RPCPoint
