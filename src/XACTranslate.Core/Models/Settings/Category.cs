@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace XACTranslate.IO
+namespace XACTranslate.Core.Models.Settings
 {
-    internal interface IFileSystem
+    internal class Category
     {
     }
 }

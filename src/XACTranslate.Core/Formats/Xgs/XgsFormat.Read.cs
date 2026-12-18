@@ -14,4 +14,20 @@ public static partial class XgsFormat
     {
         throw new NotImplementedException();
     }
+
+    private static List<Category> ReadCategories(EndianBinaryReader reader, ushort count)
+    {
+    }
+
+    private static List<Variable> ReadVariables(EndianBinaryReader reader, ushort count)
+    {
+    }
+
+    private static void ReadRpcCurves(EndianBinaryReader reader, ushort count, GlobalSettings settings)
+    {
+    }
+
+    private static void ReadDspPresets(EndianBinaryReader reader, ushort presetCount, ushort paramCount, GlobalSettings settings)
+    {
+    }
 }

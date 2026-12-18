@@ -4,7 +4,7 @@ using System.Text;
 
 namespace XACTranslate.Core;
 
-public record struct XactVersion(
+public readonly record struct XactVersion(
     string Name,
     ushort ContentVersion,
     ushort XgsFormatVersion,
